@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Mysti UNBLOCKED</title>
+		<meta name="description" content="Mysti UNBLOCKED: browse any site through a fast in-browser proxy." />
+		<!-- Keeps the proxy out of search indexes so its address is harder to find and block. Remove if you want SEO. -->
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#14112A" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;500;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<div class="mist" aria-hidden="true"><span></span><span></span><span></span></div>
+
+		<main id="home" class="home">
+			<h1 class="wordmark reveal" style="--i: 0">
+				<span class="wm-top">Mysti</span>
+				<span class="wm-bottom">UNBLOCKED</span>
+			</h1>
+			<p class="tagline reveal" style="--i: 1">Type an address or a search. The page opens right here.</p>
+
+			<form id="home-form" class="bar reveal" style="--i: 2" autocomplete="off">
+				<label for="home-input" class="sr-only">Website address or search</label>
+				<svg class="bar-icon" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="11" cy="11" r="7" />
+					<path d="m20 20-4-4" />
+				</svg>
+				<input
+					id="home-input"
+					type="text"
+					inputmode="url"
+					placeholder="wikipedia.org, or anything you want to search"
+					spellcheck="false"
+					autofocus
+				/>
+				<button type="submit" class="go">Go</button>
+			</form>
+
+			<div class="quick reveal" style="--i: 3">
+				<button type="button" data-go="https://duckduckgo.com">DuckDuckGo</button>
+				<button type="button" data-go="https://www.wikipedia.org">Wikipedia</button>
+				<button type="button" data-go="https://www.youtube.com">YouTube</button>
+				<button type="button" data-go="https://www.reddit.com">Reddit</button>
+				<button type="button" data-go="https://github.com">GitHub</button>
+			</div>
+
+			<div class="engine reveal" style="--i: 4">
+				<label for="engine">Searches go to</label>
+				<select id="engine">
+					<option value="https://www.bing.com/search?q=%s">Bing</option>
+					<option value="https://duckduckgo.com/?q=%s">DuckDuckGo</option>
+					<option value="https://www.google.com/search?q=%s">Google</option>
+					<option value="https://search.brave.com/search?q=%s">Brave Search</option>
+				</select>
+			</div>
+
+			<p id="status" class="status" role="status" aria-live="polite"></p>
+		</main>
+
+		<footer id="footer" class="footer">
+			Powered by
+			<a href="https://github.com/MercuryWorkshop/scramjet" target="_blank" rel="noopener">Scramjet</a> and
+			<a href="https://github.com/MercuryWorkshop/wisp-protocol" target="_blank" rel="noopener">Wisp</a> by Mercury
+			Workshop. <a href="/credits">Credits</a>
+		</footer>
+
+		<section id="browser" class="browser" hidden>
+			<nav class="toolbar" aria-label="Browser controls">
+				<button type="button" class="tb" id="btn-home" aria-label="Home" title="Home">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 9.5V20h13V9.5" /></svg>
+				</button>
+				<button type="button" class="tb" id="btn-back" aria-label="Back" title="Back">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+				</button>
+				<button type="button" class="tb" id="btn-forward" aria-label="Forward" title="Forward">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+				</button>
+				<button type="button" class="tb" id="btn-reload" aria-label="Reload" title="Reload">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7" /><path d="M20 4v5h-5" /></svg>
+				</button>
+				<form id="tb-form" class="tb-bar" autocomplete="off">
+					<span class="tb-brand" aria-hidden="true">Mysti</span>
+					<label for="tb-input" class="sr-only">Website address or search</label>
+					<input id="tb-input" type="text" inputmode="url" spellcheck="false" />
+				</form>
+				<button type="button" class="tb" id="btn-full" aria-label="Full screen" title="Full screen">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+				</button>
+			</nav>
+			<div class="loading" id="loading" aria-hidden="true"></div>
+			<iframe id="frame" title="Proxied page"></iframe>
+		</section>
+
+		<script src="/bootstrap.js"></script>
+		<script src="/app.js"></script>
+	</body>
+</html>
